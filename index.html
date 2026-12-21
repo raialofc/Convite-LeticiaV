@@ -46,6 +46,7 @@ a{color:inherit}
 .gi img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#fff}
 .gi .ph{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1;background:#f3ecff;font-size:54px}
 .gi span{display:block;padding:9px 11px 2px;font-family:var(--cap);font-size:11px;letter-spacing:.06em;line-height:1.3;text-transform:uppercase;color:var(--gold2)}
+.gi .ds{display:block;padding:2px 11px 4px;font-style:italic;font-size:15px;line-height:1.25;color:var(--mute)}
 .gi b{display:block;padding:0 11px 11px;font-family:var(--body);font-weight:700;font-size:21px;color:var(--cream)}
 .gi[aria-pressed="true"]{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold2),0 0 22px rgba(248,232,192,.45)}
 .gi[aria-pressed="true"]::after{content:"✓";position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#0b3a26;font:700 16px/28px var(--cap);text-align:center}
@@ -302,8 +303,7 @@ footer b{font-style:normal;font-family:var(--cap);font-weight:600;color:var(--go
         <svg class="ic" viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="13" width="24" height="16" rx="2"/><rect x="3" y="9" width="28" height="5" rx="1.5"/><path d="M17 9v20M17 9c-3-6-9-5-8-2s6 2 8 2c2 0 7 1 8-2s-5-4-8 2Z"/></svg>
         <span class="big">Sugestão de presentes</span>
       </div>
-      <p class="adr">Acessórios dourados<br>Perfumes doces<br>Calçados nº 36<br>Blusas P ou M<br>Calças 36/38</p>
-      <p class="note">Ou escolha um presente da lista e veja o valor e a chave Pix.</p>
+      <p class="note">Escolha um presente da lista e veja o valor e a chave Pix.</p>
       <button class="mini" id="openGifts" type="button">Ver lista de presentes</button>
     </section>
 
@@ -395,7 +395,21 @@ footer b{font-style:normal;font-family:var(--cap);font-weight:600;color:var(--go
   $("cal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(CFG.evento)+
     "&dates="+CFG.inicioUTC+"/"+CFG.fimUTC+"&location="+encodeURIComponent(CFG.local)+"&details="+encodeURIComponent("Traje: sport fino, social ou gala. Confirme sua presença pelo WhatsApp.");
   /* ===== lista de presentes ===== */
-  var GIFTS=[{"n":"Copo térmico dourado","i":"copo","v":89},{"n":"Brincos argola dourados","i":"brincos","v":99},{"n":"Kit de pulseiras douradas","i":"pulseiras","v":119},{"n":"Óculos de sol","i":"oculos","v":149},{"n":"Bolsa tiracolo verde","i":"bolsa","v":169},{"n":"Mochila verde","i":"mochila","v":189},{"n":"Perfume doce","i":"perfume","v":229},{"n":"Kit de maquiagem","i":"maquiagem","v":239},{"n":"Smartwatch","i":"smartwatch","v":329},{"n":"Tênis nº 36","i":"tenis","v":349}];
+  var GIFTS=[
+    {"n":"Copo térmico dourado","d":"Com alça e canudo","i":"copo","v":89},
+    {"n":"Brincos argola","d":"Acessório dourado","i":"brincos","v":99},
+    {"n":"Kit de pulseiras","d":"Acessórios dourados","i":"pulseiras","v":119},
+    {"n":"Óculos de sol","d":"Armação dourada","i":"oculos","v":149},
+    {"n":"Bolsa tiracolo","d":"Verde com corrente dourada","i":"bolsa","v":169},
+    {"n":"Caixa de som Bluetooth","d":"Verde e dourada","i":"caixa","v":179},
+    {"n":"Mochila","d":"Verde com detalhes dourados","i":"mochila","v":189},
+    {"n":"Perfume","d":"Fragrância doce","i":"perfume","v":229},
+    {"n":"Kit de maquiagem","d":"Tons dourados e nude","i":"maquiagem","v":239},
+    {"n":"Secador de cabelo","d":"Verde e dourado","i":"secador","v":249},
+    {"n":"Fone de ouvido Bluetooth","d":"Verde e dourado","i":"fone","v":279},
+    {"n":"Vestido dourado","d":"Tamanho P ou M","i":"vestido","v":299},
+    {"n":"Smartwatch","d":"Com pulseira extra","i":"smartwatch","v":329},
+    {"n":"Tênis","d":"Tamanho 36","i":"tenis","v":349}];
   var emo={fone:"🎧",cadeira:"🪑",maquiagem:"💄",espelho:"🪞",tenis:"👟",academia:"🩱",mochila:"🎒",smartwatch:"⌚",caixa:"🔊",perfume:"🌸"};
   var gifts=$("gifts"),grid=$("grid"),pay=$("pay"),curG=null,sel=[];
   function drawCotas(){
@@ -431,13 +445,13 @@ footer b{font-style:normal;font-family:var(--cap);font-weight:600;color:var(--go
     var b=document.createElement("button");b.type="button";b.className="gi";b.setAttribute("aria-pressed","false");
     var im=document.createElement("img");im.alt=g.n;im.loading="lazy";im.width=480;im.height=480;im.src="p_"+g.i+".webp";
     im.onerror=function(){var d=document.createElement("div");d.className="ph";d.textContent=emo[g.i]||"🎁";im.replaceWith(d)};
-    var t=document.createElement("span");t.textContent=g.n;var p=document.createElement("b");p.textContent=brl(g.v);
-    b.appendChild(im);b.appendChild(t);b.appendChild(p);
+    var t=document.createElement("span");t.textContent=g.n;var ds=null;if(g.d){ds=document.createElement("small");ds.className="ds";ds.textContent=g.d}var p=document.createElement("b");p.textContent=brl(g.v);
+    b.appendChild(im);b.appendChild(t);if(ds)b.appendChild(ds);b.appendChild(p);
     if(g.c){var pr=document.createElement("small");pr.className="prg";pr.textContent=CFG.pagas.length+" de "+g.c+" cotas pagas";b.appendChild(pr)}
     b.addEventListener("click",function(){
       grid.querySelectorAll(".gi").forEach(function(x){x.setAttribute("aria-pressed","false")});
       b.setAttribute("aria-pressed","true");curG=g;sel=[];
-      $("payNm").textContent=g.n;$("payPix").textContent=CFG.pix;pay.classList.add("on");
+      $("payNm").textContent=g.n+(g.d?" · "+g.d:"");$("payPix").textContent=CFG.pix;pay.classList.add("on");
       drawCotas();
     });
     grid.appendChild(b);
