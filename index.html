@@ -303,9 +303,8 @@ footer b{font-style:normal;font-family:var(--cap);font-weight:600;color:var(--go
         <span class="big">Sugestão de presentes</span>
       </div>
       <p class="adr">Acessórios dourados<br>Perfumes doces<br>Calçados nº 36<br>Blusas P ou M<br>Calças 36/38</p>
-      <p class="note">Se preferir, presenteie pelo Pix (celular):</p>
-      <span class="pix" id="pixKey">CHAVE-PIX</span><br>
-      <button class="mini" id="pixCopy" type="button">Copiar chave Pix</button>
+      <p class="note">Ou escolha um presente da lista e veja o valor e a chave Pix.</p>
+      <button class="mini" id="openGifts" type="button">Ver lista de presentes</button>
     </section>
 
     <span class="line" aria-hidden="true"></span>
@@ -396,7 +395,7 @@ footer b{font-style:normal;font-family:var(--cap);font-weight:600;color:var(--go
   $("cal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(CFG.evento)+
     "&dates="+CFG.inicioUTC+"/"+CFG.fimUTC+"&location="+encodeURIComponent(CFG.local)+"&details="+encodeURIComponent("Traje: sport fino, social ou gala. Confirme sua presença pelo WhatsApp.");
   /* ===== lista de presentes ===== */
-  var GIFTS=[];
+  var GIFTS=[{"n":"Copo térmico dourado","i":"copo","v":89},{"n":"Brincos argola dourados","i":"brincos","v":99},{"n":"Kit de pulseiras douradas","i":"pulseiras","v":119},{"n":"Óculos de sol","i":"oculos","v":149},{"n":"Bolsa tiracolo verde","i":"bolsa","v":169},{"n":"Mochila verde","i":"mochila","v":189},{"n":"Perfume doce","i":"perfume","v":229},{"n":"Kit de maquiagem","i":"maquiagem","v":239},{"n":"Smartwatch","i":"smartwatch","v":329},{"n":"Tênis nº 36","i":"tenis","v":349}];
   var emo={fone:"🎧",cadeira:"🪑",maquiagem:"💄",espelho:"🪞",tenis:"👟",academia:"🩱",mochila:"🎒",smartwatch:"⌚",caixa:"🔊",perfume:"🌸"};
   var gifts=$("gifts"),grid=$("grid"),pay=$("pay"),curG=null,sel=[];
   function drawCotas(){
@@ -443,8 +442,7 @@ footer b{font-style:normal;font-family:var(--cap);font-weight:600;color:var(--go
     });
     grid.appendChild(b);
   });
-  $("pixKey").textContent="(11) 98608-7368";if(!CFG.pix){var gs=$("pixKey").closest("section");gs.hidden=true;var ln=gs.previousElementSibling;if(ln&&ln.classList.contains("line"))ln.style.display="none";}
-  $("pixCopy").addEventListener("click",function(){var b=this;try{navigator.clipboard.writeText(CFG.pix).then(function(){b.textContent="Chave copiada!";setTimeout(function(){b.textContent="Copiar chave Pix"},2200)},function(){b.textContent="Selecione e copie"})}catch(x){b.textContent="Selecione e copie"}});
+  $("openGifts").addEventListener("click",function(){inv.hidden=true;gifts.hidden=false;window.scrollTo(0,0)});
   $("backGifts").addEventListener("click",function(){gifts.hidden=true;pay.classList.remove("on");inv.hidden=false;window.scrollTo(0,0)});
   $("payCopy").addEventListener("click",function(){
     var b=this,ok=function(){b.textContent="Chave copiada!";setTimeout(function(){b.textContent="Copiar chave Pix"},2200)},
